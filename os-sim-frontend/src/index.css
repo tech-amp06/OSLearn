@@ -1,0 +1,112 @@
+/* index.css */
+:root {
+    --bg-deep: #020617;
+    --bg-panel: rgba(15, 23, 42, 0.85);
+    /* Increased opacity for better text contrast */
+    --cyan: #22d3ee;
+    --magenta: #f472b6;
+    --emerald: #34d399;
+    --glass-border: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-deep);
+    color: #ffffff;
+    /* Global high-contrast white */
+    font-family: 'Fira Code', 'Inter', monospace;
+}
+
+/* 1. RUNNING STATE: High-Visibility Glow */
+@keyframes running-pulse {
+    0% {
+        box-shadow: 0 0 0 0px rgba(34, 211, 238, 0.3);
+        border-color: var(--cyan);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        border-color: #fff;
+    }
+
+    100% {
+        box-shadow: 0 0 0 0px rgba(34, 211, 238, 0.3);
+        border-color: var(--cyan);
+    }
+}
+
+.running-node {
+    animation: running-pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    background: var(--bg-panel) !important;
+    border: 1.5px solid var(--cyan) !important;
+    border-radius: 8px !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    /* Added text-shadow to make text "pop" regardless of background */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+.running-node:hover {
+    transform: translateY(-2px);
+    background: rgba(34, 211, 238, 0.15) !important;
+}
+
+.running-node,
+.edge-packet {
+    will-change: transform, box-shadow, stroke-dashoffset;
+    /* Use hardware acceleration */
+    transform: translateZ(0);
+}
+
+/* 2. ZOMBIE STATE: Visible "Ghost" Effect */
+.zombie-node {
+    opacity: 0.6;
+    /* Increased from 0.4 so text is readable */
+    filter: grayscale(0.5);
+    border: 1.5px dashed var(--magenta) !important;
+    background: rgba(30, 41, 59, 0.6) !important;
+    color: #f472b6 !important;
+    /* Force magenta text for readability */
+    font-weight: 800 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* 3. IPC & I/O: Laser Stream Packet Flow */
+.edge-packet {
+    stroke-dasharray: 10, 20;
+    animation: packet-stream 0.6s linear infinite;
+    stroke: var(--emerald) !important;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 6px var(--emerald));
+}
+
+@keyframes packet-stream {
+    to {
+        stroke-dashoffset: -30;
+    }
+}
+
+/* Status Indicators */
+.status-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+    background-color: currentColor;
+    box-shadow: 0 0 10px currentColor;
+    vertical-align: middle;
+}
+
+/* ReactFlow Label Overrides (CRITICAL FOR TEXT VISIBILITY) */
+.react-flow__node-default,
+.react-flow__node-input,
+.react-flow__node-output,
+.react-flow__node {
+    padding: 16px;
+    font-size: 13px;
+    text-align: center;
+    width: auto;
+    min-width: 180px;
+}

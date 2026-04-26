@@ -12,4 +12,8 @@ router.post('/write', osController.writeFile);
 router.get('/files', osController.listFiles);
 router.post('/read', osController.readFile);
 
+// NEW: Support for Signal Handling and System Sync
+router.post('/signal', osController.sendSignal);
+router.get('/sync', osController.syncSystem);
+
 module.exports = router;

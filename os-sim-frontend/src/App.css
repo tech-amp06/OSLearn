@@ -1,0 +1,68 @@
+/* App.css */
+
+/* 1. RUNNING STATE: Neon Emerald Pulse */
+/* Updated to match the Midnight Slate palette while keeping the 'Running' color distinct */
+@keyframes pulse-running {
+    0% {
+        box-shadow: 0 0 0 0px rgba(52, 211, 153, 0.4);
+        border-color: #34d399;
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(52, 211, 153, 0);
+        border-color: #34d399;
+    }
+
+    100% {
+        box-shadow: 0 0 0 0px rgba(52, 211, 153, 0);
+        border-color: #34d399;
+    }
+}
+
+.running-node {
+    animation: pulse-running 2s infinite;
+    /* Changed background from #ffffff to match our dark glassmorphism */
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 2px solid #34d399 !important;
+    color: #f8fafc !important;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+/* 2. ZOMBIE STATE: The 'Ghost' effect */
+/* Visually represents the 'bitter truth' that the process is dead but stays in the table */
+.zombie-node {
+    opacity: 0.5;
+    filter: grayscale(1) contrast(1.2);
+    border: 2px dashed #f472b6 !important;
+    /* Soft Magenta for Zombie */
+    background: rgba(30, 41, 59, 0.4) !important;
+    color: #f472b6 !important;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 3. IPC DATA FLOW: Laser Edge Animation */
+/* Used for sys_pipe() calls to show data moving through the kernel buffer */
+.react-flow__edge-path.pipe-animation {
+    stroke: #22d3ee !important;
+    /* Cyan for Data Streams */
+    stroke-width: 4;
+    stroke-dasharray: 8;
+    animation: dashdraw 0.8s linear infinite;
+    filter: drop-shadow(0 0 8px #22d3ee);
+}
+
+@keyframes dashdraw {
+    from {
+        stroke-dashoffset: 16;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Fix for internal React Flow labels in dark mode */
+.react-flow__node-default {
+    color: inherit;
+}
